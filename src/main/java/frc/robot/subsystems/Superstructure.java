@@ -33,107 +33,107 @@ public class Superstructure {
     private final Optional<Vision> m_cam1;
 
     public final EventLoop stateEventLoop = new EventLoop();
-    private State m_state = State.IDLE;
+    private State m_state = State.IDLE; // current state of the superstructure that means it is on but does nothing
 
-    private final Trigger trg_isSimulation = new Trigger(Robot::isSimulation);
+    private final Trigger trg_isSimulation = new Trigger(Robot::isSimulation); //check to see if robot in in simulator
 
     /* requests */
     /* reqs: auton */
-    private boolean m_autonEleToHPReq = false;
-    private boolean m_autonEleToL1Req = false;
-    private boolean m_autonEleToL2Req = false;
-    private boolean m_autonEleToL3Req = false;
-    private boolean m_autonEleToL4Req = false;
-    private boolean m_autonScoreReq = false;
+    private boolean m_autonEleToHPReq = false; // check to see if auton requested to move elevator to HP
+    private boolean m_autonEleToL1Req = false; // check to see if auton requested to move elevator to L1
+    private boolean m_autonEleToL2Req = false; // check to see if auton requested to move elevator to L2
+    private boolean m_autonEleToL3Req = false; // check to see if auton requested to move elevator to L3
+    private boolean m_autonEleToL4Req = false; // check to see if auton requested to move elevator to L4
+    private boolean m_autonScoreReq = false; // check to see if auton requested to score
 
-    private boolean m_simIntook = false;
-    private boolean m_simScored = false;
+    private boolean m_simIntook = false; // check to see if simulation requested to intook  //
+    private boolean m_simScored = false; // check to see if simulation requested to scored  // 
 
     /* state transitions */
     /* autoTrgs */
-    private final Trigger trg_autonEleToHPReq = new Trigger(() -> m_autonEleToHPReq);
-    private final Trigger trg_autonL1Req = new Trigger(() -> m_autonEleToL1Req); 
-    private final Trigger trg_autonL2Req = new Trigger(() -> m_autonEleToL2Req); 
-    private final Trigger trg_autonL3Req = new Trigger(() -> m_autonEleToL3Req); 
-    private final Trigger trg_autonL4Req = new Trigger(() -> m_autonEleToL4Req); 
-    private final Trigger trg_autonScoreReq = new Trigger(() -> m_autonScoreReq);
+    private final Trigger trg_autonEleToHPReq = new Trigger(() -> m_autonEleToHPReq); // check to see if auton requested to move elevator to HP
+    private final Trigger trg_autonL1Req = new Trigger(() -> m_autonEleToL1Req); // check to see if auton requested to move elevator to L1
+    private final Trigger trg_autonL2Req = new Trigger(() -> m_autonEleToL2Req); // check to see if auton requested to move elevator to L2
+    private final Trigger trg_autonL3Req = new Trigger(() -> m_autonEleToL3Req); // check to see if auton requested to move elevator to L3
+    private final Trigger trg_autonL4Req = new Trigger(() -> m_autonEleToL4Req); // check to see if auton requested to move elevator to L4
+    private final Trigger trg_autonScoreReq = new Trigger(() -> m_autonScoreReq); // check to see if auton requested to score
     /* teleopTrgs */
-    private final Trigger trg_teleopEleToHPReq;
-    private final Trigger trg_teleopL1Req; 
-    private final Trigger trg_teleopL2Req; 
-    private final Trigger trg_teleopL3Req; 
-    private final Trigger trg_teleopL4Req; 
-    private final Trigger trg_teleopScoreReq;
-    private final Trigger trg_algaeRemovalL2Req;
-    private final Trigger trg_algaeRemovalL3Req;
+    private final Trigger trg_teleopEleToHPReq; // check to see if teleop requested to move elevator to HP
+    private final Trigger trg_teleopL1Req; // check to see if teleop requested to move elevator to L1
+    private final Trigger trg_teleopL2Req; // check to see if teleop requested to move elevator to L2
+    private final Trigger trg_teleopL3Req; // check to see if teleop requested to move elevator to L3
+    private final Trigger trg_teleopL4Req; // check to see if teleop requested to move elevator to L4
+    private final Trigger trg_teleopScoreReq; // check to see if teleop requested to score
+    private final Trigger trg_algaeRemovalL2Req; // check to see if teleop requested to remove algae at L2
+    private final Trigger trg_algaeRemovalL3Req; // check to see if teleop requested to remove algae at L3
 
     /* teleopTrgs: overrides */
-    private final Trigger trg_inOverride;
+    private final Trigger trg_inOverride; // check to see if teleop requested to override the state machine
     /* sim transitions */
-    private final Trigger simTransTrg_intook = new Trigger(() -> m_simIntook);
-    private final Trigger simTransTrg_scored = new Trigger(() -> m_simScored);
+    private final Trigger simTransTrg_intook = new Trigger(() -> m_simIntook); // check to see if simulation requested to intook
+    private final Trigger simTransTrg_scored = new Trigger(() -> m_simScored); // check to see if simulation requested to scored
     /* Frsies Transition Trigs */
    private final Trigger transTrg_eleNearSetpt; // used for any ele mvmt state
-    private final Trigger transTrg_topSensor;
-    private final Trigger transTrg_botSensor;
+    private final Trigger transTrg_topSensor; // check to see if top sensor is triggered used to move to INTOOK state
+    private final Trigger transTrg_botSensor; // check to see if bottom sensor is triggered used to move to INTOOK state
 
     /* states */
-    public final Trigger stateTrg_idle = new Trigger(stateEventLoop, () -> m_state == State.IDLE);
-    public final Trigger stateTrg_eleToHP = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_HP);
-    public final Trigger stateTrg_intaking = new Trigger(stateEventLoop, () -> m_state == State.INTAKING);
-    public final Trigger stateTrg_slowIntake = new Trigger(stateEventLoop, () -> m_state == State.SLOW_INTAKE);
-    public final Trigger stateTrg_intook = new Trigger(stateEventLoop, () -> m_state == State.INTOOK);
-    public final Trigger stateTrg_eleToL1 = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_L1);
-    public final Trigger stateTrg_eleToL2 = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_L2);
-    public final Trigger stateTrg_eleToL3 = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_L3);
-    public final Trigger stateTrg_eleToL4 = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_L4);
-    public final Trigger stateTrg_scoreReady = new Trigger(stateEventLoop, () -> m_state == State.SCORE_READY);
-    public final Trigger stateTrg_scoring = new Trigger(stateEventLoop, () -> m_state == State.SCORING);
-    public final Trigger stateTrg_scored = new Trigger(stateEventLoop, () -> m_state == State.SCORED);
+    public final Trigger stateTrg_idle = new Trigger(stateEventLoop, () -> m_state == State.IDLE); // check to see if superstructure is in idle state
+    public final Trigger stateTrg_eleToHP = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_HP); // check to see if superstructure is in ele to HP state
+    public final Trigger stateTrg_intaking = new Trigger(stateEventLoop, () -> m_state == State.INTAKING); // check to see if superstructure is in intaking state
+    public final Trigger stateTrg_slowIntake = new Trigger(stateEventLoop, () -> m_state == State.SLOW_INTAKE); // check to see if superstructure is in slow intake state
+    public final Trigger stateTrg_intook = new Trigger(stateEventLoop, () -> m_state == State.INTOOK); // check to see if superstructure is in intook state
+    public final Trigger stateTrg_eleToL1 = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_L1); // check to see if superstructure is in ele to L1 state
+    public final Trigger stateTrg_eleToL2 = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_L2); // check to see if superstructure is in ele to L2 state
+    public final Trigger stateTrg_eleToL3 = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_L3); // check to see if superstructure is in ele to L3 state
+    public final Trigger stateTrg_eleToL4 = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_L4); // check to see if superstructure is in ele to L4 state
+    public final Trigger stateTrg_scoreReady = new Trigger(stateEventLoop, () -> m_state == State.SCORE_READY); // check to see if superstructure is in score ready state
+    public final Trigger stateTrg_scoring = new Trigger(stateEventLoop, () -> m_state == State.SCORING); // check to see if superstructure is in scoring state
+    public final Trigger stateTrg_scored = new Trigger(stateEventLoop, () -> m_state == State.SCORED); // check to see if superstructure is in scored state
 
-    public final Trigger stateTrg_algaeRemovalL2 = new Trigger(stateEventLoop, () -> m_state == State.ALGAE_FINGER_L2);
-    public final Trigger stateTrg_algaeRemovalL3 = new Trigger(stateEventLoop, () -> m_state == State.ALGAE_FINGER_L3);
+    public final Trigger stateTrg_algaeRemovalL2 = new Trigger(stateEventLoop, () -> m_state == State.ALGAE_FINGER_L2); // check to see if superstructure is in algae removal L2 state
+    public final Trigger stateTrg_algaeRemovalL3 = new Trigger(stateEventLoop, () -> m_state == State.ALGAE_FINGER_L3); // check to see if superstructure is in algae removal L3 state
 
-    public final Trigger stateTrg_eleToClimb = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_CLIMB);
-    public final Trigger stateTrg_climbReady = new Trigger(stateEventLoop, () -> m_state == State.CLIMB_READY);
-    public final Trigger stateTrg_climbing = new Trigger(stateEventLoop, () -> m_state == State.CLIMBING);
-    public final Trigger stateTrg_climbed = new Trigger(stateEventLoop, () -> m_state == State.CLIMBED);
+    public final Trigger stateTrg_eleToClimb = new Trigger(stateEventLoop, () -> m_state == State.ELE_TO_CLIMB); // check to see if superstructure is in ele to climb state
+    public final Trigger stateTrg_climbReady = new Trigger(stateEventLoop, () -> m_state == State.CLIMB_READY); // check to see if superstructure is in climb ready state
+    public final Trigger stateTrg_climbing = new Trigger(stateEventLoop, () -> m_state == State.CLIMBING); // check to see if superstructure is in climbing state
+    public final Trigger stateTrg_climbed = new Trigger(stateEventLoop, () -> m_state == State.CLIMBED); // check to see if superstructure is in climbed state
 
     /* sm odds & ends */
-    private final DoubleConsumer m_driverRumbler;
-    private final Trigger trg_hasCoral;
+    private final DoubleConsumer m_driverRumbler; // never used so why it here?
+    private final Trigger trg_hasCoral; // check to see if superstructure has coral in it
 
     /* loggin' */
-    private DoubleLogger log_stateIdx = WaltLogger.logDouble(kLogTab, "state idx");
-    private StringLogger log_stateName = WaltLogger.logString(kLogTab, "state name");
+    private DoubleLogger log_stateIdx = WaltLogger.logDouble(kLogTab, "state idx"); // loggers for state Idx
+    private StringLogger log_stateName = WaltLogger.logString(kLogTab, "state name"); // loggers for state name
     
     /* logs: state trans */
-    private BooleanLogger log_autonToHPReq = WaltLogger.logBoolean(kLogTab, "AUTON to HP req");
-    private BooleanLogger log_autonScoreReq = WaltLogger.logBoolean(kLogTab, "AUTON score req");
+    private BooleanLogger log_autonToHPReq = WaltLogger.logBoolean(kLogTab, "AUTON to HP req"); // loggers for auton to HP request
+    private BooleanLogger log_autonScoreReq = WaltLogger.logBoolean(kLogTab, "AUTON score req"); // loggers for auton score request
 
-    private BooleanLogger log_teleopToHPReq = WaltLogger.logBoolean(kLogTab, "TELEOP to HP req");
-    private BooleanLogger log_teleopScoreReq = WaltLogger.logBoolean(kLogTab, "TELEOP score req");
+    private BooleanLogger log_teleopToHPReq = WaltLogger.logBoolean(kLogTab, "TELEOP to HP req"); // loggers for teleop to HP request
+    private BooleanLogger log_teleopScoreReq = WaltLogger.logBoolean(kLogTab, "TELEOP score req"); // loggers for teleop score request
    
-    private BooleanLogger log_eleAtSetpt = WaltLogger.logBoolean(kLogTab, "ele at setpoint");
-    private BooleanLogger log_topSensor = WaltLogger.logBoolean(kLogTab, "top beam break");
-    private BooleanLogger log_botSensor = WaltLogger.logBoolean(kLogTab, "bot beam break");
-    private BooleanLogger log_eleToL1Req = WaltLogger.logBoolean(kLogTab, "ele to lvl 1 req");
-    private BooleanLogger log_eleToL2Req = WaltLogger.logBoolean(kLogTab, "ele to lvl 2 req");
-    private BooleanLogger log_eleToL3Req = WaltLogger.logBoolean(kLogTab, "ele to lvl 3 req");
-    private BooleanLogger log_eleToL4Req = WaltLogger.logBoolean(kLogTab, "ele to lvl 4 req");
-    private BooleanLogger log_algaeRemovalButton = WaltLogger.logBoolean(kLogTab, "algae removal button");
-    private BooleanLogger log_scoringReq = WaltLogger.logBoolean(kLogTab, "score req");
+    private BooleanLogger log_eleAtSetpt = WaltLogger.logBoolean(kLogTab, "ele at setpoint"); // loggers for ele at setpoint
+    private BooleanLogger log_topSensor = WaltLogger.logBoolean(kLogTab, "top beam break"); // loggers for top beam break
+    private BooleanLogger log_botSensor = WaltLogger.logBoolean(kLogTab, "bot beam break"); // loggers for bot beam break
+    private BooleanLogger log_eleToL1Req = WaltLogger.logBoolean(kLogTab, "ele to lvl 1 req"); // loggers for ele to lvl 1 req
+    private BooleanLogger log_eleToL2Req = WaltLogger.logBoolean(kLogTab, "ele to lvl 2 req"); // loggers for ele to lvl 2 req
+    private BooleanLogger log_eleToL3Req = WaltLogger.logBoolean(kLogTab, "ele to lvl 3 req"); // loggers for ele to lvl 3 req
+    private BooleanLogger log_eleToL4Req = WaltLogger.logBoolean(kLogTab, "ele to lvl 4 req"); // loggers for ele to lvl 4 req
+    private BooleanLogger log_algaeRemovalButton = WaltLogger.logBoolean(kLogTab, "algae removal button"); // loggers for algae removal button
+    private BooleanLogger log_scoringReq = WaltLogger.logBoolean(kLogTab, "score req"); // loggers for score request
 
-    private BooleanLogger log_hasCoral = WaltLogger.logBoolean(kLogTab, "has coral");
+    private BooleanLogger log_hasCoral = WaltLogger.logBoolean(kLogTab, "has coral"); // loggers for has coral
     /* sim stuff */
-    private BooleanLogger log_simIntook = WaltLogger.logBoolean(kLogTab, "SIM intook");
-    private BooleanLogger log_simScored = WaltLogger.logBoolean(kLogTab, "SIM scored");
+    private BooleanLogger log_simIntook = WaltLogger.logBoolean(kLogTab, "SIM intook"); // loggers for sim intook
+    private BooleanLogger log_simScored = WaltLogger.logBoolean(kLogTab, "SIM scored"); // loggers for sim scored
 
     /* logs: pieces */
-    private IntLogger log_coralScored = WaltLogger.logInt(kLogTab, "coral scored");
-    private int coralScored = 0;
+    private IntLogger log_coralScored = WaltLogger.logInt(kLogTab, "coral scored"); // loggers for coral scored
+    private int coralScored = 0; //sets coralScored to 0 at start of match
 
-    public Superstructure(
+    public Superstructure( // constructor for superstructure
         Coral coral,
         Finger finger,
         Elevator ele,
@@ -158,36 +158,36 @@ public class Superstructure {
         
         /* state change trigs */
         transTrg_eleNearSetpt = new Trigger(() -> m_ele.nearSetpoint());
-        if (!Robot.isSimulation()) {
+        if (!Robot.isSimulation()) {  // if not in simulation sets the top and bottom sensor triggers to the actual beam break sensors, otherwise sets them to the simulation triggers
             transTrg_topSensor = m_coral.trg_topBeamBreak;
             transTrg_botSensor = m_coral.trg_botBeamBreak;
-        } else {
+        } else { // if in simulation sets the top and bottom sensor triggers to the simulation triggers
             transTrg_topSensor = simTopBeamBreak;
             transTrg_botSensor = simBotBeamBreak;
         }
 
         /* teleop trigs */
-        trg_teleopEleToHPReq = eleToHPReq;
-        trg_teleopL1Req = L1Req;
-        trg_teleopL2Req = L2Req;
-        trg_teleopL3Req = L3Req;
-        trg_teleopL4Req = L4Req;
-        trg_teleopScoreReq = scoreReq;
-        trg_algaeRemovalL2Req = algaeRemovalL2Req;
-        trg_algaeRemovalL3Req = algaeRemovalL3Req;
+        trg_teleopEleToHPReq = eleToHPReq; // sets variables to the triggers passed in from the constructor
+        trg_teleopL1Req = L1Req; // sets variables to the triggers passed in from the constructor
+        trg_teleopL2Req = L2Req; // sets variables to the triggers passed in from the constructor
+        trg_teleopL3Req = L3Req; // sets variables to the triggers passed in from the constructor
+        trg_teleopL4Req = L4Req; // sets variables to the triggers passed in from the constructor
+        trg_teleopScoreReq = scoreReq; // sets variables to the triggers passed in from the constructor
+        trg_algaeRemovalL2Req = algaeRemovalL2Req; // sets variables to the triggers passed in from the constructor
+        trg_algaeRemovalL3Req = algaeRemovalL3Req; // sets variables to the triggers passed in from the constructor
         /* overrides */
-        trg_hasCoral = transTrg_botSensor.or(transTrg_topSensor);
-        trg_inOverride = inOverride;
+        trg_hasCoral = transTrg_botSensor.or(transTrg_topSensor); // sets variable to eather transTrg_botSensor or transTrg_topSensor, if either is true then trg_hasCoral is true
+        trg_inOverride = inOverride; // sets variable to the trigger passed in from the constructor
 
         /* binded things */
-        m_driverRumbler = driverRumbler;
+        m_driverRumbler = driverRumbler; // useless
 
-        configureStateTransitions();
-        configureSimTransitions();
-        configureStateActions();
+        configureStateTransitions(); // runs the configureStateTransitions method
+        configureSimTransitions(); // runs the configureSimTransitions method
+        configureStateActions(); // runs the configureStateActions method
     }
 
-    private Command takeCam1Snapshots() {
+    private Command takeCam1Snapshots() { // does what it says it does, takes snapshots from cam1 if it is present
         return Commands.runOnce(() -> {
             if (m_cam1.isPresent()) {
                 m_cam1.get().takeBothSnapshots();
@@ -196,9 +196,9 @@ public class Superstructure {
     }
     
     private void configureStateTransitions() {
-        (stateTrg_idle.and(trg_teleopEleToHPReq).and(trg_inOverride.negate()).and(RobotModeTriggers.teleop()))
+        (stateTrg_idle.and(trg_teleopEleToHPReq).and(trg_inOverride.negate()).and(RobotModeTriggers.teleop())) // if in idle state and teleop requested to move elevator to HP and not in override and in teleop mode, then change state to ELE_TO_HP
             .onTrue(changeStateCmd(State.ELE_TO_HP));
-        (stateTrg_eleToHP.debounce(0.04).and(trg_inOverride.negate()).and(transTrg_eleNearSetpt))
+        (stateTrg_eleToHP.debounce(0.04).and(trg_inOverride.negate()).and(transTrg_eleNearSetpt)) // if in ELE_TO_HP state and not in override and elevator is near setpoint, then change state to INTAKING
             .onTrue(changeStateCmd(State.INTAKING));
         (stateTrg_intaking.and(trg_inOverride.negate()).and(transTrg_topSensor))
             .onTrue(changeStateCmd(State.SLOW_INTAKE));
