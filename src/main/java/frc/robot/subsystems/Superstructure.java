@@ -200,67 +200,67 @@ public class Superstructure {
             .onTrue(changeStateCmd(State.ELE_TO_HP));
         (stateTrg_eleToHP.debounce(0.04).and(trg_inOverride.negate()).and(transTrg_eleNearSetpt)) // if in ELE_TO_HP state and not in override and elevator is near setpoint, then change state to INTAKING
             .onTrue(changeStateCmd(State.INTAKING));
-        (stateTrg_intaking.and(trg_inOverride.negate()).and(transTrg_topSensor))
+        (stateTrg_intaking.and(trg_inOverride.negate()).and(transTrg_topSensor)) // if in intaking and not in overide and top sensor is triggured then change state to slow intaking
             .onTrue(changeStateCmd(State.SLOW_INTAKE));
-        (stateTrg_intaking.and(trg_inOverride.negate()).and(transTrg_botSensor))
+        (stateTrg_intaking.and(trg_inOverride.negate()).and(transTrg_botSensor))// if in intaking and not in overide and top sensor is triggured then change state to intook
             .onTrue(changeStateCmd(State.INTOOK));
-        (stateTrg_slowIntake.and(trg_inOverride.negate()).and(transTrg_botSensor))
+        (stateTrg_slowIntake.and(trg_inOverride.negate()).and(transTrg_botSensor))// if in slow intaking and not in overide and bottom sensor is triggured the in change state to intook
             .onTrue(changeStateCmd(State.INTOOK));
-        (trg_hasCoral.and(trg_inOverride.negate()).and(trg_teleopL1Req).and(RobotModeTriggers.teleop()))
+        (trg_hasCoral.and(trg_inOverride.negate()).and(trg_teleopL1Req).and(RobotModeTriggers.teleop()))// if in has coral and not in overide and L1 request and in teleop then change state to ELE_To_L1
             .onTrue(changeStateCmd(State.ELE_TO_L1));
-        ((trg_hasCoral).and(trg_inOverride.negate()).and(trg_teleopL2Req).and(RobotModeTriggers.teleop()))
+        ((trg_hasCoral).and(trg_inOverride.negate()).and(trg_teleopL2Req).and(RobotModeTriggers.teleop()))// if in has coral and not in overide and L2 request and in teleop then change state to ELE_To_L2
             .onTrue(changeStateCmd(State.ELE_TO_L2));
-        ((trg_hasCoral).and(trg_inOverride.negate()).and(trg_teleopL3Req).and(RobotModeTriggers.teleop()))
+        ((trg_hasCoral).and(trg_inOverride.negate()).and(trg_teleopL3Req).and(RobotModeTriggers.teleop()))// if in has coral and not in overide and L3 request and in teleop then change state to ELE_To_L3
             .onTrue(changeStateCmd(State.ELE_TO_L3));
-        (trg_hasCoral.and(trg_inOverride.negate()).and(trg_teleopL4Req).and(RobotModeTriggers.teleop()))
+        (trg_hasCoral.and(trg_inOverride.negate()).and(trg_teleopL4Req).and(RobotModeTriggers.teleop()))// if in has coral and not in overide and L4 request and in teleop then change state to ELE_To_L4
             .onTrue(changeStateCmd(State.ELE_TO_L4));
         /* TODO: make debouncer time faster */
-        (stateTrg_eleToL1.and(trg_inOverride.negate()).debounce(0.5).and(transTrg_eleNearSetpt))
+        (stateTrg_eleToL1.and(trg_inOverride.negate()).debounce(0.5).and(transTrg_eleNearSetpt))// if in state eleToL1 and not in overide and elevator is near setpoint then change state to SCORE_READY    add debounce
             .onTrue(changeStateCmd(State.SCORE_READY)); 
-        (stateTrg_eleToL2.and(trg_inOverride.negate()).debounce(0.5).and(transTrg_eleNearSetpt))
+        (stateTrg_eleToL2.and(trg_inOverride.negate()).debounce(0.5).and(transTrg_eleNearSetpt))// if in state eleToL2 and not in overide and elevator is near setpoint then change state to SCORE_READY    add debounce
             .onTrue(changeStateCmd(State.SCORE_READY)); 
-        (stateTrg_eleToL3.and(trg_inOverride.negate()).debounce(0.5).and(transTrg_eleNearSetpt))
+        (stateTrg_eleToL3.and(trg_inOverride.negate()).debounce(0.5).and(transTrg_eleNearSetpt))// if in state eleToL3 and not in overide and elevator is near setpoint then change state to SCORE_READY    add debounce
             .onTrue(changeStateCmd(State.SCORE_READY)); 
-        (stateTrg_eleToL4.and(trg_inOverride.negate()).debounce(0.5).and(transTrg_eleNearSetpt))
+        (stateTrg_eleToL4.and(trg_inOverride.negate()).debounce(0.5).and(transTrg_eleNearSetpt))// if in state eleToL4 and not in overide and elevator is near setpoint then change state to SCORE_READY    add debounce
             .onTrue(changeStateCmd(State.SCORE_READY)); 
-        (stateTrg_scoreReady.and(trg_inOverride.negate()).and(trg_teleopScoreReq).and(RobotModeTriggers.teleop())) 
+        (stateTrg_scoreReady.and(trg_inOverride.negate()).and(trg_teleopScoreReq).and(RobotModeTriggers.teleop())) // if in state scoreReady and not in overide and score request and in teleop then change state to SCORING
             .onTrue(changeStateCmd(State.SCORING));
-        (stateTrg_scoring.and(trg_inOverride.negate()).and(transTrg_botSensor.negate())) 
+        (stateTrg_scoring.and(trg_inOverride.negate()).and(transTrg_botSensor.negate())) // if in state scoring and not in overide and bot sensor is not triggered then change state to SCORED
             .onTrue(changeStateCmd(State.SCORED));
-        (stateTrg_scored.and(trg_inOverride.negate()).debounce(0.2))
+        (stateTrg_scored.and(trg_inOverride.negate()).debounce(0.2)) // if in state scored and not in overide and debounce time has passed then change state to ELE_TO_HP   add debounce
             .onTrue(changeStateCmd(State.ELE_TO_HP));
         
-        (trg_hasCoral.negate().and(trg_algaeRemovalL2Req)).and(RobotModeTriggers.teleop())
+        (trg_hasCoral.negate().and(trg_algaeRemovalL2Req)).and(RobotModeTriggers.teleop())// if not in has coral and algae removal L2 request and in teleop then change state to ALGAE_FINGER_L2
             .onTrue(changeStateCmd(State.ALGAE_FINGER_L2));
-        (trg_hasCoral.negate().and(trg_algaeRemovalL3Req)).and(RobotModeTriggers.teleop())
+        (trg_hasCoral.negate().and(trg_algaeRemovalL3Req)).and(RobotModeTriggers.teleop())// if not in has coral and algae removal L3 request and in teleop then change state to ALGAE_FINGER_L3
             .onTrue(changeStateCmd(State.ALGAE_FINGER_L3));
-        (stateTrg_algaeRemovalL2.and(trg_algaeRemovalL2Req.negate()).and(RobotModeTriggers.teleop()))
+        (stateTrg_algaeRemovalL2.and(trg_algaeRemovalL2Req.negate()).and(RobotModeTriggers.teleop()))// if in state ALGAE_FINGER_L2 and algae removal L2 request is not active and in teleop then change state to ELE_TO_HP
             .onTrue(changeStateCmd(State.ELE_TO_HP));
-        (stateTrg_algaeRemovalL3.and(trg_algaeRemovalL3Req.negate()).and(RobotModeTriggers.teleop()))
+        (stateTrg_algaeRemovalL3.and(trg_algaeRemovalL3Req.negate()).and(RobotModeTriggers.teleop()))// if in state ALGAE_FINGER_L3 and algae removal L3 request is not active and in teleop then change state to ELE_TO_HP
             .onTrue(changeStateCmd(State.ELE_TO_HP));
 
-        (stateTrg_idle.and(trg_autonEleToHPReq).and(RobotModeTriggers.autonomous()))
+        (stateTrg_idle.and(trg_autonEleToHPReq).and(RobotModeTriggers.autonomous()))// if in state idle and auton requested to move elevator to HP and in autonomous then change state to ELE_TO_HP
             .onTrue(changeStateCmd(State.ELE_TO_HP));
-        (trg_hasCoral.and(trg_autonL1Req).and(RobotModeTriggers.autonomous()))
+        (trg_hasCoral.and(trg_autonL1Req).and(RobotModeTriggers.autonomous()))// if in has coral and auton requested to move elevator to L1 and in autonomous then change state to ELE_TO_L1
             .onTrue(changeStateCmd(State.ELE_TO_L1));
-        (trg_hasCoral.and(trg_autonL2Req).and(RobotModeTriggers.autonomous()))
+        (trg_hasCoral.and(trg_autonL2Req).and(RobotModeTriggers.autonomous()))// if in has coral and auton requested to move elevator to L2 and in autonomous then change state to ELE_TO_L2
             .onTrue(changeStateCmd(State.ELE_TO_L2));
-        (trg_hasCoral.and(trg_autonL3Req).and(RobotModeTriggers.autonomous()))
+        (trg_hasCoral.and(trg_autonL3Req).and(RobotModeTriggers.autonomous()))// if in has coral and auton requested to move elevator to L3 and in autonomous then change state to ELE_TO_L3
             .onTrue(changeStateCmd(State.ELE_TO_L3));
-        (trg_hasCoral.and(trg_autonL4Req).and(RobotModeTriggers.autonomous()))
+        (trg_hasCoral.and(trg_autonL4Req).and(RobotModeTriggers.autonomous()))// if in has coral and auton requested to move elevator to L4 and in autonomous then change state to ELE_TO_L4
             .onTrue(changeStateCmd(State.ELE_TO_L4));
-        (stateTrg_scoreReady.and(trg_autonScoreReq).and(RobotModeTriggers.autonomous())) 
+        (stateTrg_scoreReady.and(trg_autonScoreReq).and(RobotModeTriggers.autonomous())) // if in state scoreReady and auton requested to score and in autonomous then change state to SCORING
             .onTrue(changeStateCmd(State.SCORING));
     }
 
     // cuz i dont have a joystick myself and ill usually use sim at home, im going to automate everything
     // stuff will prolly get added as i need them
-    private void configureSimTransitions() {
+    private void configureSimTransitions() { // name for meathoid configureSimTransitions
         // (stateTrg_idle.and(() -> Utils.isSimulation()).and(RobotModeTriggers.teleop())).debounce(1) 
         //     .onTrue(
         //         Commands.runOnce(() -> m_eleToHPStateTransReq = true)
         //     );
-        (stateTrg_intaking.and(() -> Utils.isSimulation()).and(RobotModeTriggers.teleop())).debounce(0.5)
+        (stateTrg_intaking.and(() -> Utils.isSimulation()).and(RobotModeTriggers.teleop())).debounce(0.5) // if in state intaking and in simulation and in teleop then change state to intook   add debounce
             .onTrue(simIntook());
         // (stateTrg_intook.and(() -> Utils.isSimulation())).debounce(1)
         //     .onTrue(
@@ -268,12 +268,12 @@ public class Superstructure {
         //             Commands.runOnce(() -> m_eleToL4Req = true)
         //         )
         //     );
-        (stateTrg_scoreReady.and(() -> Utils.isSimulation()).and(RobotModeTriggers.teleop())).debounce(0.5)
+        (stateTrg_scoreReady.and(() -> Utils.isSimulation()).and(RobotModeTriggers.teleop())).debounce(0.5)// if in state scoreReady and in simulation and in teleop then change state to scoring   add debounce
             .onTrue(simScored());
         // (stateTrg_scoring.and(() -> Utils.isSimulation()).and(RobotModeTriggers.teleop())).debounce(0.5)
         //     .onTrue(simScored());
 
-        simTransTrg_intook
+        simTransTrg_intook // if trigger in state intook and in simulation and in teleop then change state to intook and change m_simInTook to false   add debounce
             .onTrue(
                 Commands.sequence(
                     changeStateCmd(State.INTOOK),
@@ -281,7 +281,7 @@ public class Superstructure {
                 )
             );
 
-        simTransTrg_scored
+        simTransTrg_scored// if trigger in state scored and in simulation then change state to scoring and change m_simScored to false   add debounce
             .onTrue(
                 Commands.sequence(
                     changeStateCmd(State.SCORING),
@@ -291,11 +291,11 @@ public class Superstructure {
                 ));
     }
 
-    private void configureStateActions() {
-        stateTrg_idle
+    private void configureStateActions() {// name for meathoid configureStateActions
+        stateTrg_idle // if in state idle then reset everything
             .onTrue(resetEverything());
 
-        stateTrg_eleToHP
+        stateTrg_eleToHP// if trigger in state eleToHP then move elevator to HieghtCoral to HP and change m_autonEleToHPReq to false
             .onTrue(
                 Commands.parallel(
                     m_ele.toHeightCoral(() -> HP),
@@ -303,7 +303,7 @@ public class Superstructure {
                 )
             );
 
-        stateTrg_intaking
+        stateTrg_intaking// if trigger in state intaking then run fast intake and wait until top beam break is triggered and print "RUMBLE coming to a controller near you soon..."
             .onTrue(
                 Commands.sequence(
                     m_coral.fastIntake(),
@@ -313,7 +313,7 @@ public class Superstructure {
                 )
             );
 
-        stateTrg_slowIntake
+        stateTrg_slowIntake// if trigger in state slowIntake then run slow intake and wait until bottom beam break is triggered and cam 1 takes snapshots
             .onTrue(
                 Commands.sequence(
                     Commands.deadline(Commands.waitUntil(m_coral.trg_botBeamBreak),
@@ -327,7 +327,7 @@ public class Superstructure {
                 ).alongWith(takeCam1Snapshots())
             );
         
-        stateTrg_intook
+        stateTrg_intook// if trigger in state intook then stop intake and print "in intook the state"
             .onTrue(m_coral.stopCoralMotorCmd().alongWith(Commands.print("in intook the state")));
         
         stateTrg_eleToL1
@@ -338,7 +338,7 @@ public class Superstructure {
                 )
             );
 
-        stateTrg_eleToL2
+        stateTrg_eleToL2// if trigger in state eleToL2 then move elevator to HieghtCoral to L2 and change m_autonEleToL2Req to false
             .onTrue(
                 Commands.parallel(
                     m_ele.toHeightCoral(() -> L2), 
@@ -346,7 +346,7 @@ public class Superstructure {
                 )
             );
 
-        stateTrg_eleToL3
+        stateTrg_eleToL3// if trigger in state eleToL3 then move elevator to HieghtCoral to L3 and change m_autonEleToL3Req to false
             .onTrue(
                 Commands.parallel(
                     m_ele.toHeightCoral(() -> L3),
@@ -354,7 +354,7 @@ public class Superstructure {
                 )
             );
 
-        stateTrg_eleToL4
+        stateTrg_eleToL4// if trigger in state eleToL4 then move elevator to HieghtCoral to L4 and change m_autonEleToL4Req to false
             .onTrue(
                 Commands.parallel(
                     m_ele.toHeightCoral(() -> L4),
@@ -362,13 +362,13 @@ public class Superstructure {
                 )
             );
 
-        stateTrg_scoreReady
+        stateTrg_scoreReady// if trigger in state scoreReady then print "in score ready the state" and take cam 1 snapshots
             .onTrue(
                 Commands.print("RUMBLE coming to a controller near you soon...").alongWith(takeCam1Snapshots())
                 // driverRumble(kRumbleIntensity, kRumbleTimeoutSecs)
             );
 
-        stateTrg_scoring
+        stateTrg_scoring// if trigger in state scoring then score coral, wait until bottom beam break is not triggered, stop intake and print "in scoring the state" and take cam 1 snapshots
             .onTrue(
                 Commands.sequence(
                     m_coral.score(),
@@ -388,7 +388,7 @@ public class Superstructure {
         //         // driverRumble(kRumbleIntensity, kRumbleTimeoutSecs)
         //     );
 
-        stateTrg_algaeRemovalL2
+        stateTrg_algaeRemovalL2// if trigger in state algaeRemovalL2 then move elevator to HieghtAlgae to L2 and run algae removal
             .onTrue(
                 Commands.parallel(
                     m_ele.toHeightAlgae(() -> AlgaeHeight.L2),
@@ -396,7 +396,7 @@ public class Superstructure {
                 )
             );
 
-        stateTrg_algaeRemovalL3
+        stateTrg_algaeRemovalL3// if trigger in state algaeRemovalL3 then move elevator to HieghtAlgae to L3 and run algae removal
             .onTrue(
                 Commands.parallel(
                     m_ele.toHeightAlgae(() -> AlgaeHeight.L3),
@@ -418,53 +418,53 @@ public class Superstructure {
     }
 
     /* state change methods */
-    private Command changeStateCmd(State newState) {
-        return Commands.runOnce(() -> {
+    private Command changeStateCmd(State newState) {// method to change state of superstructure
+        return Commands.runOnce(() -> { // run once command to change state of superstructure
             if (newState == m_state) {
                 return;
             }
-            System.out.println("[SUPER] Changing state from (" + m_state.name + ") to (" + newState.name + ")");
+            System.out.println("[SUPER] Changing state from (" + m_state.name + ") to (" + newState.name + ")");// print the state change
             m_state = newState;
-            log_stateIdx.accept(m_state.idx);
-            log_stateName.accept(m_state.name);
-            if (newState == State.SCORED) {
+            log_stateIdx.accept(m_state.idx); // loggers for state Idx
+            log_stateName.accept(m_state.name); // loggers for state name
+            if (newState == State.SCORED) { // if new state is scored then increment coralScored and log it
                 coralScored++;
                 log_coralScored.accept(coralScored);
             }
         });
     }
 
-    public Command forceIdle() {
+    public Command forceIdle() { // method to force superstructure to idle state
         return (changeStateCmd(State.IDLE));
     }
 
-    public Command forcetoHP() {
+    public Command forcetoHP() {// method to force superstructure to ele to HP state
         return (changeStateCmd(State.ELE_TO_HP));
     }
-    public Command forceStateToIntake() {
+    public Command forceStateToIntake() { //    method to force superstructure to intaking state
         return (changeStateCmd(State.INTAKING));
     }
-   public Command forceShoot() {
+   public Command forceShoot() {// method to force superstructure to scoring state
         return m_coral.score();
     }
-    public Command changeStateToScored() {
+    public Command changeStateToScored() {// method to force superstructure to scored state
         return (changeStateCmd(State.SCORED));
     }
-    public Command forceL1() {
+    public Command forceL1() {// method to force superstructure to ele to L1 state
         return (changeStateCmd(State.ELE_TO_L1));
     }
-    public Command forceL2() {
+    public Command forceL2() {// method to force superstructure to ele to L2 state
         return (changeStateCmd(State.ELE_TO_L2));
     }
-    public Command forceL3() {
+    public Command forceL3() {// method to force superstructure to ele to L3 state
         return (changeStateCmd(State.ELE_TO_L3));
     }
-    public Command forceL4() {
+    public Command forceL4() {// method to force superstructure to ele to L4 state
         return (changeStateCmd(State.ELE_TO_L4));
     }
 
     /* methods that Actually Do Things */
-    public Command resetEverything() {
+    public Command resetEverything() {// method to reset everything in superstructure  // stopsCoralMotorCmd, moves elevator to home, and rumbles controller for kRumbleTimeoutSecs
         return Commands.sequence(
             m_coral.stopCoralMotorCmd(),
             Commands.print("in reset everything"),
@@ -473,11 +473,11 @@ public class Superstructure {
         );
     }
 
-    public Command algaeRemoval() {
+    public Command algaeRemoval() { // method to run algae removal runs basAlgaeRemoval method
         return baseAlgaeRemoval();
     }
 
-    public Command baseAlgaeRemoval() {
+    public Command baseAlgaeRemoval() {// method to run algae removal, moves finger out and runs wheels for algae removal, then moves finger in and stops coral motor
         return Commands.startEnd(
             () -> {
                 m_finger.fingerOut();
@@ -489,37 +489,37 @@ public class Superstructure {
         );
     }
 
-    public Trigger getBottomBeamBreak() {
+    public Trigger getBottomBeamBreak() { // method to get bottom beam break trigger
         return m_coral.trg_botBeamBreak;
     }
 
-    public Trigger getTopBeamBreak() {
+    public Trigger getTopBeamBreak() {// method to get top beam break trigger
         return m_coral.trg_topBeamBreak;
     }
 
     /* to be used in auton */
-    public Command autonEleToHPReq() {
+    public Command autonEleToHPReq() { // method to request auton to move elevator to HP
         return Commands.runOnce(() -> m_autonEleToHPReq = true);
     }
 
-    public Command autonEleToL1Req() {
+    public Command autonEleToL1Req() {// method to request auton to move elevator to L1
         return Commands.runOnce(() -> m_autonEleToL1Req = true);
     }
 
-    public Command autonEleToL2Req() {
+    public Command autonEleToL2Req() {// method to request auton to move elevator to L2
         return Commands.runOnce(() -> m_autonEleToL2Req = true);
     }
 
-    public Command autonEleToL3Req() {
+    public Command autonEleToL3Req() {// method to request auton to move elevator to L3
         return Commands.runOnce(() -> m_autonEleToL3Req = true);
     }
 
-    public Command autonEleToL4Req() {
+    public Command autonEleToL4Req() {// method to request auton to move elevator to L4
         return Commands.runOnce(() -> m_autonEleToL4Req = true);
     }
 
     // use this in autonfactory
-    public Command autonEleToScoringPosReq(EleHeight height) {
+    public Command autonEleToScoringPosReq(EleHeight height) { // method to request auton to move elevator to scoring position based on height parameter
         if(height == L1) {
             return autonEleToL1Req();
         } else if(height == L2) {
@@ -533,11 +533,11 @@ public class Superstructure {
         }
     }
 
-    public Command autonPreloadReq() {
+    public Command autonPreloadReq() { //auton preload request, changes state to INTOOK, which is the state that the robot should be in at the start of the match
         return (changeStateCmd(State.INTOOK));
     }
 
-    public Command autonScoreReq() {
+    public Command autonScoreReq() { // method to request auton to score, prints "score" and changes m_autonScoreReq to true
         return Commands.sequence(
             Commands.print("score"),
             Commands.runOnce(() -> m_autonScoreReq = true)
@@ -545,16 +545,16 @@ public class Superstructure {
     }
 
     /* to be used in sim */
-    public Command simIntook() {
+    public Command simIntook() { // method to request sim intook
         return Commands.runOnce(() -> m_simIntook = true);
     }
 
-    public Command simScored() {
+    public Command simScored() { // method to request sim scored
         return Commands.runOnce(() -> m_simScored = true);
     }
 
     /* rumblin' */
-    private Command driverRumble(double intensity, double secs) {
+    private Command driverRumble(double intensity, double secs) {// method to rumble controller for a certain amount of time, starts rumble at intensity and stops rumble after secs
         return Commands.startEnd(
            () -> m_driverRumbler.accept(intensity),
            () -> m_driverRumbler.accept(0)
@@ -562,12 +562,12 @@ public class Superstructure {
     }
 
     /* loggin' */
-   public void logState() {
+   public void logState() { // method to log state, logs state index and state name
         log_stateIdx.accept(m_state.idx);
         log_stateName.accept(m_state.name);
     }
 
-    public void logRequests() {
+    public void logRequests() {// method to log requests, logs auton to HP request, auton score request, teleop to HP request, teleop score request, ele to L1 request, ele to L2 request, ele to L3 request, ele to L4 request, and algae removal button
         log_autonToHPReq.accept(trg_autonEleToHPReq);
         log_autonScoreReq.accept(trg_autonScoreReq);
 
@@ -582,7 +582,7 @@ public class Superstructure {
         log_algaeRemovalButton.accept(trg_algaeRemovalL2Req.or(trg_algaeRemovalL3Req));
     }
 
-    public void logStateChangeReqs() {
+    public void logStateChangeReqs() {// method to log state change requests, logs ele near setpoint, top sensor, bot sensor, has coral, and scoring request
         // TODO: readd logging back in
 
         log_eleAtSetpt.accept(transTrg_eleNearSetpt);
@@ -593,12 +593,12 @@ public class Superstructure {
         log_scoringReq.accept(trg_teleopScoreReq.or(trg_autonScoreReq));
     }
 
-    public void logSimThings() {
+    public void logSimThings() { // method to log sim things, logs sim intook and sim scored
         log_simIntook.accept(m_simIntook);
         log_simScored.accept(m_simScored);
     }
 
-    public void periodic() {
+    public void periodic() {// method to run periodically, polls state event loop, logs requests, logs state change requests, logs state, and if in simulation logs sim things
         stateEventLoop.poll();
         logRequests();
         logStateChangeReqs();
@@ -609,7 +609,7 @@ public class Superstructure {
         }
     }
 
-    public enum State {
+    public enum State { // enum for superstructure states, each state has an index and a name
         IDLE(0, "idle"),
         ELE_TO_HP(1, "ele to intake"),
         INTAKING(2, "intaking"),
