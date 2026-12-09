@@ -1,4 +1,29 @@
 package frc.robot.subsystems;
+//import static frc.robot.Constants.kRumbleIntensity;
+//import static frc.robot.Constants.kRumbleTimeoutSecs;
+//import static frc.robot.Constants.RobotK.*;
+
+//import java.util.Optional;
+//import java.util.function.DoubleConsumer;
+
+//import com.ctre.phoenix6.Utils;
+
+//import edu.wpi.first.wpilibj.event.EventLoop;
+//import edu.wpi.first.wpilibj2.command.Command;
+//import edu.wpi.first.wpilibj2.command.Commands;
+//import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
+//import edu.wpi.first.wpilibj2.command.button.Trigger;
+//import static frc.robot.subsystems.Elevator.EleHeight.*;
+
+//import frc.robot.Robot;
+//import frc.robot.subsystems.Elevator.AlgaeHeight;
+//import frc.robot.subsystems.Elevator.EleHeight;
+//import frc.robot.vision.Vision;
+//import frc.util.WaltLogger;
+//import frc.util.WaltLogger.BooleanLogger;
+//import frc.util.WaltLogger.DoubleLogger;
+//import frc.util.WaltLogger.IntLogger;
+//import frc.util.WaltLogger.StringLogger;
 
 import static frc.robot.Constants.kRumbleIntensity;
 import static frc.robot.Constants.kRumbleTimeoutSecs;
@@ -27,10 +52,10 @@ import frc.util.WaltLogger.IntLogger;
 import frc.util.WaltLogger.StringLogger;
 
 public class Superstructure {
-    private final Coral m_coral;
-    private final Finger m_finger;
-    private final Elevator m_ele;
-    private final Optional<Vision> m_cam1;
+    private final Coral m_coral;// instance of Coral class to control the coral intake and scoring
+    private final Finger m_finger;// instance of Finger class to control the finger that holds the coral
+    private final Elevator m_ele;// instance of Elevator class to control the elevator that moves the coral to different heights
+    private final Optional<Vision> m_cam1;// instance of Vision class to control the camera that takes snapshots of the coral
 
     public final EventLoop stateEventLoop = new EventLoop();
     private State m_state = State.IDLE; // current state of the superstructure that means it is on but does nothing
@@ -64,7 +89,7 @@ public class Superstructure {
     private final Trigger trg_teleopL3Req; // check to see if teleop requested to move elevator to L3
     private final Trigger trg_teleopL4Req; // check to see if teleop requested to move elevator to L4
     private final Trigger trg_teleopScoreReq; // check to see if teleop requested to score
-    private final Trigger trg_algaeRemovalL2Req; // check to see if teleop requested to remove algae at L2
+    private final Trigger trg_algaeRemovalL2Req; // ch  eck to see if teleop requested to remove algae at L2
     private final Trigger trg_algaeRemovalL3Req; // check to see if teleop requested to remove algae at L3
 
     /* teleopTrgs: overrides */
@@ -295,7 +320,7 @@ public class Superstructure {
         stateTrg_idle // if in state idle then reset everything
             .onTrue(resetEverything());
 
-        stateTrg_eleToHP// if trigger in state eleToHP then move elevator to HieghtCoral to HP and change m_autonEleToHPReq to false
+        stateTrg_eleToHP// if trigger in state eleToHP then move HieghtCoral elevator to HP and change m_autonEleToHPReq to false
             .onTrue(
                 Commands.parallel(
                     m_ele.toHeightCoral(() -> HP),
@@ -610,31 +635,31 @@ public class Superstructure {
     }
 
     public enum State { // enum for superstructure states, each state has an index and a name
-        IDLE(0, "idle"),
-        ELE_TO_HP(1, "ele to intake"),
-        INTAKING(2, "intaking"),
-        SLOW_INTAKE(3, "slow intake"),
-        INTOOK(4, "intook"),
-        ELE_TO_L1(5.1, "ele to L1"),
-        ELE_TO_L2(5.2, "ele to L2"),
-        ELE_TO_L3(5.3, "ele to L3"),
-        ELE_TO_L4(5.4, "ele to L4"),
-        SCORE_READY(6, "score ready"),
-        SCORING(7, "scoring"),
-        SCORED(8, "scored"),
+        IDLE(0, "idle"),// IDLE ind 0 name idle
+        ELE_TO_HP(1, "ele to intake"),// ELE_TO_HP ind 1 name ele to intake
+        INTAKING(2, "intaking"),// INTAKING ind 2 name intaking
+        SLOW_INTAKE(3, "slow intake"),// SLOW_INTAKE ind 3 name slow intake
+        INTOOK(4, "intook"),// INTOOK ind 4 name intook
+        ELE_TO_L1(5.1, "ele to L1"),// ELE_TO_L1 ind 5.1 name ele to L1
+        ELE_TO_L2(5.2, "ele to L2"),// ELE_TO_L2 ind 5.2 name ele to L2
+        ELE_TO_L3(5.3, "ele to L3"),// ELE_TO_L3 ind 5.3 name ele to L3
+        ELE_TO_L4(5.4, "ele to L4"),// ELE_TO_L4 ind 5.4 name ele to L4
+        SCORE_READY(6, "score ready"),// SCORE_READY ind 6 name score ready
+        SCORING(7, "scoring"),// SCORING ind 7 name scoring
+        SCORED(8, "scored"),// SCORED ind 8 name scored
         
-        ALGAE_FINGER_L2(9.2, "algae finger"),
-        ALGAE_FINGER_L3(9.3, "algae finger"),
+        ALGAE_FINGER_L2(9.2, "algae finger"),// ALGAE_FINGER_L2 ind 9.2 name algae finger
+        ALGAE_FINGER_L3(9.3, "algae finger"),// ALGAE_FINGER_L3 ind 9.3 name algea finger
 
-        ELE_TO_CLIMB(10, "ele to climb"),
-        CLIMB_READY(11, "climb ready"),
-        CLIMBING(12, "climbing"),
-        CLIMBED(13, "climbed");
+        ELE_TO_CLIMB(10, "ele to climb"),// ELE_TO_CLIMB ind 10 name ele to climb
+        CLIMB_READY(11, "climb ready"),// CLIMB_READY ind 11 name climb ready
+        CLIMBING(12, "climbing"),// CLIMBING ind 12 name climbing
+        CLIMBED(13, "climbed");// CLIMBED ind 13 name climbed
 
-        public final double idx;
-        public final String name;
+        public final double idx; // PF double idx
+        public final String name;// PF String name
   
-        private State(double index, String _name) {
+        private State(double index, String _name) { // constructor for State intizializing inx and name
             idx = index;
             name = _name;
         }
